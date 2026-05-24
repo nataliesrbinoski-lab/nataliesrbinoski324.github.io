@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Natalie Srbinoski — CHEM324 ePortfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; font-weight: 300; background: #ffffff; color: #111111; overflow-x: hidden; }
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: #ffffff; border-bottom: 1px solid #e8e8e8; display: flex; align-items: center; justify-content: space-between; padding: 0 3rem; height: 56px; }
+.nav-logo { font-family: 'DM Sans', sans-serif; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #111; text-decoration: none; }
+.nav-logo em { font-style: italic; font-family: 'Playfair Display', serif; letter-spacing: 0; text-transform: none; }
+.nav-links { display: flex; gap: 0; list-style: none; }
+.nav-links a { font-size: 0.72rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: #555; text-decoration: none; padding: 0.4rem 0.9rem; transition: color 0.2s; }
+.nav-links a:hover, .nav-links a.active { color: #111; }
+.nav-right { font-size: 0.72rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: #1a3cff; }
+#home { padding: 140px 3rem 100px; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; min-height: 100vh; }
+.home-eyebrow { font-size: 0.72rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: #1a3cff; margin-bottom: 1.5rem; }
+.home-name { font-family: 'Playfair Display', serif; font-size: clamp(4rem, 8vw, 7rem); font-weight: 400; line-height: 1.0; letter-spacing: -0.02em; color: #111; margin-bottom: 1rem; }
+.home-name em { font-style: italic; color: #1a3cff; }
+.home-degree { font-size: 0.88rem; font-weight: 300; color: #888; letter-spacing: 0.04em; margin-bottom: 3rem; border-left: 2px solid #1a3cff; padding-left: 1rem; }
+.home-body p { font-size: 1rem; font-weight: 300; color: #333; line-height: 1.8; margin-bottom: 1.2rem; max-width: 480px; }
+.home-pull { margin-top: 2.5rem; padding: 1.25rem 0; border-top: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; }
+.home-pull p { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-style: italic; color: #333; line-height: 1.6; }
+.theme-link { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 0; border-bottom: 1px solid #e8e8e8; text-decoration: none; color: #111; transition: all 0.2s; }
+.theme-link:first-child { border-top: 1px solid #e8e8e8; }
+.theme-link:hover .theme-link-title { color: #1a3cff; }
+.theme-link:hover .theme-link-arrow { transform: translateX(4px); color: #1a3cff; }
+.theme-link-num { font-size: 0.65rem; font-weight: 400; letter-spacing: 0.12em; color: #bbb; width: 24px; }
+.theme-link-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 400; color: #111; flex: 1; padding: 0 1rem; transition: color 0.2s; }
+.theme-link-tag { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #888; padding: 0.2rem 0.6rem; border: 1px solid #e0e0e0; border-radius: 100px; margin-right: 1rem; }
+.theme-link-arrow { color: #ccc; font-size: 1.2rem; transition: all 0.2s; }
+.theme-section { padding: 120px 3rem 100px; }
+.theme-section:nth-child(even) { background: #f8f8f6; }
+.theme-inner { max-width: 760px; }
+.theme-eyebrow { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #1a3cff; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; }
+.theme-eyebrow::after { content: ''; flex: 0 0 40px; height: 1px; background: #1a3cff; }
+.theme-title { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 4vw, 3.5rem); font-weight: 400; line-height: 1.15; letter-spacing: -0.02em; color: #111; margin-bottom: 3rem; max-width: 680px; }
+.theme-title em { font-style: italic; color: #1a3cff; }
+.subhead { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #111; margin: 3rem 0 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid #e8e8e8; }
+.hook { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-style: italic; color: #222; line-height: 1.6; margin-bottom: 1.5rem; max-width: 640px; }
+p { font-size: 0.97rem; font-weight: 300; color: #444; line-height: 1.85; margin-bottom: 1rem; max-width: 640px; }
+.pull-quote { margin: 2.5rem 0; padding: 1.5rem 2rem; background: #0f1f3d; border-radius: 4px; max-width: 640px; }
+.pull-quote p { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-style: italic; color: #ffffff; line-height: 1.6; margin: 0; max-width: 100%; }
+.artefact { margin: 2.5rem 0; border: 1px solid #e8e8e8; border-radius: 4px; overflow: hidden; background: #fff; max-width: 680px; }
+.artefact-img { background: #f4f4f2; border-bottom: 1px solid #e8e8e8; min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; padding: 2rem; cursor: pointer; transition: background 0.2s; }
+.artefact-img:hover { background: #eeeeec; }
+.artefact-img img { max-width: 100%; max-height: 400px; object-fit: contain; }
+.artefact-placeholder-text { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #bbb; text-align: center; }
+.artefact-caption { padding: 1rem 1.25rem; }
+.artefact-label { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #1a3cff; margin-bottom: 0.4rem; }
+.artefact-caption p { font-size: 0.82rem; font-style: italic; color: #666; line-height: 1.65; margin: 0; max-width: 100%; }
+.takeaway { margin: 3rem 0; background: #f4f4f2; border-left: 3px solid #1a3cff; padding: 1.75rem 2rem; max-width: 680px; }
+.takeaway-row { display: grid; grid-template-columns: 140px 1fr; gap: 1rem; margin-bottom: 0.75rem; align-items: start; }
+.takeaway-row:last-child { margin-bottom: 0; }
+.takeaway-label { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #1a3cff; padding-top: 0.2rem; }
+.takeaway-text { font-size: 0.9rem; color: #333; line-height: 1.7; margin: 0; max-width: 100%; }
+.refs { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #e8e8e8; max-width: 680px; }
+.refs-label { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #999; margin-bottom: 1rem; }
+.refs p { font-size: 0.8rem; color: #888; margin-bottom: 0.5rem; padding-left: 1.2rem; text-indent: -1.2rem; max-width: 100%; }
+footer { background: #0f1f3d; color: rgba(255,255,255,0.4); padding: 3rem; display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; letter-spacing: 0.06em; }
+footer .accent { color: #1a3cff; }
+@media (max-width: 768px) {
+  nav { padding: 0 1.5rem; }
+  .nav-right, .nav-links { display: none; }
+  #home { grid-template-columns: 1fr; padding: 100px 1.5rem 60px; gap: 3rem; min-height: auto; }
+  .theme-section { padding: 100px 1.5rem 60px; }
+  .takeaway-row { grid-template-columns: 1fr; gap: 0.25rem; }
+  footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 2rem 1.5rem; }
+}
+.fade { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.fade.in { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home" class="nav-logo">Natalie <em>Srbinoski</em></a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#career">Career</a></li>
+    <li><a href="#analytical">Analytical</a></li>
+    <li><a href="#lab">Lab</a></li>
+    <li><a href="#communication">Communication</a></li>
+    <li><a href="#collaboration">Collaboration</a></li>
+  </ul>
+  <span class="nav-right">CHEM324 · UOW · 2026</span>
+</nav>
+
+<section id="home">
+  <div class="home-left">
+    <div class="home-eyebrow fade">CHEM324 ePortfolio · University of Wollongong · 2026</div>
+    <h1 class="home-name fade">Natalie<br><em>Srbinoski</em></h1>
+    <p class="home-degree fade">Bachelor of Medicinal Chemistry (Honours)</p>
+    <div class="home-body fade">
+      <p>I am a third-year Medicinal Chemistry student at the University of Wollongong, completing the Bachelor of Medicinal Chemistry (Honours). My interests in pharmacy and neuroscience converged during my degree when I began to see how molecular design, receptor pharmacology, and clinical drug use connect. That convergence led me to neuropharmacology.</p>
+      <p>This ePortfolio documents my skill development during CHEM324 across two areas: research skills and employability. The five themes that follow reflect not just what I did this semester, but what I learned, what went wrong, and what I would do differently.</p>
+      <p>I have tried to be honest rather than polished. Genuine reflection is more useful than a highlight reel.</p>
+    </div>
+    <div class="home-pull fade">
+      <p>"The work documented here shaped how I think about chemistry, research, and my own development as a scientist."</p>
+    </div>
+  </div>
+  <div class="home-right fade">
+    <a href="#career" class="theme-link"><span class="theme-link-num">01</span><span class="theme-link-title">Career Readiness</span><span class="theme-link-tag">Employability</span><span class="theme-link-arrow">→</span></a>
+    <a href="#analytical" class="theme-link"><span class="theme-link-num">02</span><span class="theme-link-title">Analytical Skills</span><span class="theme-link-tag">Research</span><span class="theme-link-arrow">→</span></a>
+    <a href="#lab" class="theme-link"><span class="theme-link-num">03</span><span class="theme-link-title">Lab Practice</span><span class="theme-link-tag">Research</span><span class="theme-link-arrow">→</span></a>
+    <a href="#communication" class="theme-link"><span class="theme-link-num">04</span><span class="theme-link-title">Scientific Communication</span><span class="theme-link-tag">Research</span><span class="theme-link-arrow">→</span></a>
+    <a href="#collaboration" class="theme-link"><span class="theme-link-num">05</span><span class="theme-link-title">Collaborative Research</span><span class="theme-link-tag">Research</span><span class="theme-link-arrow">→</span></a>
+  </div>
+</section>
+
+<section id="career" class="theme-section">
+  <div class="theme-inner">
+    <div class="theme-eyebrow fade">Theme 01 · Employability</div>
+    <h2 class="theme-title fade">Finding the Intersection:<br><em>How Pharmacy and Neuroscience Led Me to Neuropharmacology</em></h2>
+    <div class="subhead fade">Where I Started</div>
+    <p class="hook fade">I did not plan to be interested in neuropharmacology. I planned to be interested in pharmacy. And separately, neuroscience. It took most of my degree to realise those two things were the same plan all along.</p>
+    <p class="fade">The questions that kept coming up in both fields were the same ones. How do drugs cross the blood-brain barrier? How do receptor dynamics translate into clinical outcomes? Why do compounds with strong in vitro activity sometimes fail entirely in the CNS?</p>
+    <p class="fade">Neuropharmacology is where those questions are answered. Recognising that intersection was the first step. Knowing what to do with it is the work I am still doing.</p>
+    <div class="subhead fade">What I Did This Semester</div>
+    <p class="fade">During CHEM324 I researched my pathway concretely. I am already enrolled in Honours at UOW beginning next year. The key question is not whether to do Honours, but what direction to take it in.</p>
+    <p class="fade">I reviewed neuropharmacology-adjacent research groups at UOW through the Molecular Horizons Institute, looked into the Molecular Neurosciences research theme, and researched the Master of Pharmacy at the University of Sydney as my intended registration pathway after Honours.</p>
+    <div class="artefact fade">
+      <div class="artefact-img" onclick="uploadImg(this)">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span class="artefact-placeholder-text">Click to upload — UOW Molecular Neurosciences Page</span>
+      </div>
+      <div class="artefact-caption">
+        <div class="artefact-label">Artefact 01</div>
+        <p>Screenshot of the UOW Molecular Neurosciences research page, Molecular Horizons Institute, captured May 2026. Reviewing this page was part of identifying potential supervisory directions for my Honours project. Finding that UOW has active research groups working on pharmacological interventions and neural cell models made the prospect of a neuropharmacology-focused Honours project feel genuinely possible rather than abstract.</p>
+      </div>
+    </div>
+    <div class="artefact fade">
+      <div class="artefact-img" onclick="uploadImg(this)">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span class="artefact-placeholder-text">Click to upload — USYD Master of Pharmacy Page</span>
+      </div>
+      <div class="artefact-caption">
+        <div class="artefact-label">Artefact 02</div>
+        <p>Screenshot of the University of Sydney Master of Pharmacy program page, captured May 2026. This represents my intended pathway to pharmacy registration following Honours. Researching this program helped me understand exactly what the next three to four years of my training need to achieve and why the skills I am building in CHEM324 are directly relevant to that goal.</p>
+      </div>
+    </div>
+    <div class="subhead fade">What CHEM324 Changed</div>
+    <p class="fade">What I did not expect was how much the practical work of CHEM324 would clarify my thinking. The Cu(II) peptide project required designing experiments around an open research question, interpreting spectroscopic data, and drawing conclusions from incomplete evidence. That is exactly what Honours research demands.</p>
+    <p class="fade">The water analysis project contributed differently. Managing a complex multi-analyte dataset and being required to classify unknown samples with explicit confidence levels felt directly relevant to the evidence-based reasoning that pharmacy practice also requires.</p>
+    <p class="fade">Both projects, in different ways, confirmed that the path I have chosen suits how I think.</p>
+    <div class="takeaway fade">
+      <div class="takeaway-row"><span class="takeaway-label">Key development</span><p class="takeaway-text">Moved from having two separate interests to understanding how they connect, and from general curiosity to a concrete three-step plan: Honours at UOW, MPharm at USYD, pharmacy registration.</p></div>
+      <div class="takeaway-row"><span class="takeaway-label">Next step</span><p class="takeaway-text">Contact a neuropharmacology research group at UOW before the Honours project selection process begins.</p></div>
+    </div>
+    <div class="refs fade">
+      <div class="refs-label">References</div>
+      <p>Pharmacy Board of Australia (2026) <em>Registration</em>. Available at: https://www.pharmacyboard.gov.au/Registration/ (Accessed: 23 May 2026).</p>
+      <p>University of Wollongong (2026) <em>Molecular Neurosciences</em>. Available at: https://www.uow.edu.au/research-and-innovation/our-research/research-institutes-and-facilities/molecular-horizons/themes-disciplines/molecular-neurosciences/ (Accessed: 23 May 2026).</p>
+      <p>University of Sydney (2026) <em>Master of Pharmacy</em>. Available at: https://www.sydney.edu.au/courses/courses/pc/master-of-pharmacy.html (Accessed: 23 May 2026).</p>
+    </div>
+  </div>
+</section>
+
+<section id="analytical" class="theme-section">
+  <div class="theme-inner">
+    <div class="theme-eyebrow fade">Theme 02 · Research Skills</div>
+    <h2 class="theme-title fade">From Raw Data to<br><em>Chemical Inference</em></h2>
+    <div class="subhead fade">The Problem With Just Reporting Numbers</div>
+    <p class="hook fade">For the first few weeks of Project 1, I thought data analysis meant producing results. It took a physically impossible number to make me realise it actually meant interrogating them.</p>
+    <p class="fade">Project 1 required analysis of six unknown water samples across pH, conductivity, TSS, TDS, nutrients, anions, major ions, and trace metals by both UV-Vis and MP-AES. Early in the project I treated individual measurements as conclusions. A conductivity value was a result. A metal concentration was a result.</p>
+    <p class="fade">What I had not developed yet was the habit of asking what those results meant together.</p>
+    <div class="subhead fade">When the Data Did Not Make Sense</div>
+    <p class="fade">The shift happened gradually. When dissolved copper exceeded total leachable copper in several samples, which is physically difficult to explain, I had to decide whether to flag the anomaly or ignore it.</p>
+    <p class="fade">I flagged it. I attributed the discrepancy to sub-sample heterogeneity or matrix effects, noted it as a limitation, and moved on. That decision, small as it sounds, was a shift in how I thought about data.</p>
+    <p class="fade">The same thing happened with Sample F. Its sulphate and magnesium concentrations exceeded those of Sample A, the marine endmember. A simple seawater dilution model could not explain that. I said so explicitly in the report rather than forcing a clean classification onto ambiguous evidence.</p>
+    <div class="pull-quote fade"><p>"Accepting uncertainty rather than forcing a clean answer was harder than it sounds. But it was also the most important analytical skill I developed this semester."</p></div>
+    <div class="artefact fade">
+      <div class="artefact-img" onclick="uploadImg(this)">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span class="artefact-placeholder-text">Click to upload — Figure 9 from Project 1 (TSS vs Fe)</span>
+      </div>
+      <div class="artefact-caption">
+        <div class="artefact-label">Artefact 01</div>
+        <p>Figure 9 from my CHEM324 Project 1 report, showing the relationship between total suspended solids and total leachable iron across water samples A-F. I constructed this figure independently to look for cross-parameter relationships rather than treating each measurement in isolation. It supported the interpretation of Sample E as turbid runoff and shows a shift from reporting individual values to thinking across the full dataset.</p>
+      </div>
+    </div>
+    <div class="subhead fade">What Feedback Confirmed</div>
+    <div class="artefact fade">
+      <div class="artefact-img" onclick="uploadImg(this)">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span class="artefact-placeholder-text">Click to upload — E-lab Book Written Feedback Screenshot</span>
+      </div>
+      <div class="artefact-caption">
+        <div class="artefact-label">Artefact 02</div>
+        <p>Written feedback on my CHEM324 e-lab book, Semester 1 2026. The comment that quality control was consistently and thoughtfully evaluated confirmed that my approach to identifying limitations was on the right track. The suggestion to improve conciseness and unit consistency was fair and is something I have been more careful about since receiving it.</p>
+      </div>
+    </div>
+    <div class="subhead fade">Why This Matters Beyond CHEM324</div>
+    <p class="fade">In clinical pharmacy and Honours research, knowing when a result is reliable and what its limitations mean for your conclusions is a core skill. Drug assay results, pharmacokinetic curves, and biochemical panels all require the same critical orientation.</p>
+    <p class="fade">CHEM324 gave me an early, practical version of that training. I am more aware now of what I still need to develop, which is itself a form of progress.</p>
+    <div class="takeaway fade">
+      <div class="takeaway-row"><span class="takeaway-label">Key development</span><p class="takeaway-text">Moved from treating data as a series of individual results to reading a dataset as a whole system, including its anomalies and limitations.</p></div>
+      <div class="takeaway-row"><span class="takeaway-label">Next step</span><p class="takeaway-text">Apply this approach to Honours data, where multi-variable datasets and ambiguous results will be a regular part of the work.</p></div>
+    </div>
+    <div class="refs fade">
+      <div class="refs-label">References</div>
+      <p>American Public Health Association (2017) <em>Standard Methods for the Examination of Water and Wastewater</em>. 23rd edn. Washington DC: American Public Health Association.</p>
+      <p>McCleskey, R.B. et al. (2011) 'A new method of calculating electrical conductivity', <em>Geochimica et Cosmochimica Acta</em>, 75(16), pp. 4739-4752.</p>
+      <p>Stumm, W. and Morgan, J.J. (1996) <em>Aquatic Chemistry</em>. 3rd edn. New York: John Wiley and Sons.</p>
+    </div>
+  </div>
+</section>
+
+<section id="lab" class="theme-section">
+  <div class="theme-inner">
+    <div class="theme-eyebrow fade">Theme 03 · Research Skills</div>
+    <h2 class="theme-title fade">Precision in Practice:<br><em>Learning Through What Went Wrong</em></h2>
+    <div class="subhead fade">What I Expected vs What I Found</div>
+    <p class="hook fade">Our Cu(II)-cysteine complex came out dark purple. The literature said it should be pink. That was the moment CHEM324 stopped feeling like a subject and started feeling like actual research.</p>
+    <p class="fade">I came into this semester expecting laboratory work to be largely procedural. Follow the method. Obtain the result. What I found was that the method is a starting point, not a guarantee.</p>
+    <p class="fade">Responding well to unexpected outcomes turned out to be just as important as following instructions correctly.</p>
+    <div class="subhead fade">Case Study 1 — When the Numbers Were Unreliable</div>
+    <p class="fade">In Practical 3 (MP-AES), copper blank contamination accounted for 70.8% of the total leachable sample concentration. Iron showed an RSD exceeding 15% between duplicates.</p>
+    <p class="fade">These were not minor uncertainties. They meaningfully compromised the reliability of those measurements.</p>
+    <p class="fade">In my e-lab book I reported them honestly and proposed specific fixes: higher purity reagents, acid-washed glassware, and additional low-concentration calibration points. At the time, writing those reflections felt like admitting failure. I now recognise that identifying and communicating the limitations of your data is a core competency in analytical chemistry, not an admission of incompetence.</p>
+    <div class="pull-quote fade"><p>"At the time, writing those reflections felt like admitting failure. Now I understand it as one of the most important things a scientist can do."</p></div>
+    <div class="artefact fade">
+      <div class="artefact-img" onclick="uploadImg(this)">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span class="artefact-placeholder-text">Click to upload — QC Blank Contamination Table, Practical 3</span>
+      </div>
+      <div class="artefact-caption">
+        <div class="artefact-label">Artefact 01</div>
+        <p>Blank contamination table from CHEM324 e-lab book Practical 3 (MP-AES), showing copper blank at 70.8% of the leachable sample concentration and iron RSD at 15.17%. Including this table honestly in my e-lab book, rather than omitting or minimising the problem, reflects a shift in how I approach data quality. The specific remediation steps I proposed show that I could move from identifying a problem to thinking about how to fix it.</p>
+      </div>
+    </div>
+    <div class="subhead fade">Case Study 2 — When the Synthesis Did Not Match the Literature</div>
+    <p class="fade">The yield exceeded 100%. That pointed immediately to impurities or incomplete drying rather than a clean product. We trialled four different solvents trying to dissolve it adequately, researched recrystallisation approaches, and cross-referenced FTIR data to assess whether Cu coordination had actually occurred.</p>
+    <p class="fade">None of this was in the original method. It required treating the problem as a research question rather than a procedural failure.</p>
+    <div class="artefact fade">
+      <div class="artefact-img" onclick="uploadImg(this)">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span class="artefact-placeholder-text">Click to upload — Table 1 from Project 2 ePoster (Yield Data)</span>
+      </div>
+      <div class="artefact-caption">
+        <div class="artefact-label">Artefact 02</div>
+        <p>Yield data for synthesised Cu(II) complexes from the CHEM324 Project 2 ePoster. The greater than 100% yield for Cu(II)-cysteine was the starting point for our troubleshooting process. Rather than accepting the result uncritically, the group used it as evidence that something in the synthesis needed to be investigated further. This table represents the beginning of a process, not just a result.</p>
+      </div>
+    </div>
+    <div class="subhead fade">The Detective Work</div>
+    <p class="fade">The most significant shift in my thinking this semester came from piecing together three separate lines of evidence: the MS/MS fragment ions, the weakened S-H band in the FTIR overlay, and the GFAAS copper content.</p>
+    <p class="fade">Each technique added a partial answer. The full picture only emerged when I considered them together.</p>
+    <p class="fade">That experience changed how I understand characterisation. It is not confirmation of a known result. It is evidence-based reasoning under uncertainty, and it is exactly the kind of thinking that independent Honours research will require.</p>
+    <div class="takeaway fade">
+      <div class="takeaway-row"><span class="takeaway-label">Key development</span><p class="takeaway-text">Moved from following a method to diagnosing why a method failed, and from treating unexpected results as errors to treating them as information.</p></div>
+      <div class="takeaway-row"><span class="takeaway-label">Next step</span><p class="takeaway-text">Carry this mindset into Honours, where troubleshooting will be the norm rather than the exception.</p></div>
+    </div>
+    <div class="refs fade">
+      <div class="refs-label">References</div>
+      <p>Grass, G., Rensing, C. and Solioz, M. (2010) 'Metallic copper as an antimicrobial surface', <em>Applied and Environmental Microbiology</em>, 77(5), pp. 1541-1547.</p>
+      <p>Salah, I., Parkin, I.P. and Allan, E. (2021) 'Copper as an antimicrobial agent: recent advances', <em>RSC Advances</em>, 11(30), pp. 18179-18186.</p>
+    </div>
+  </div>
+</section>
+
+<section id="communication" class="theme-section">
+  <div class="theme-inner">
+    <div class="theme-eyebrow fade">Theme 04 · Research Skills</div>
+    <h2 class="theme-title fade">Communicating Chemistry:<br><em>From Written Report to Academic Presentation</em></h2>
+    <div class="subhead fade">Two Formats, Two Different Challenges</div>
+    <p class="hook fade">Writing the water analysis report and presenting the Cu(II) poster to four academics required the same information. But they were completely different challenges. One rewarded precision. The other rewarded the ability to think out loud.</p>
+    <p class="fade">The written report required a structured argument from evidence: move from raw data through interpretation to conclusions, with every claim supported and every limitation acknowledged.</p>
+    <p class="fade">The ePoster required me to distil that same complexity into a visual format and then defend it verbally, on the spot, to academics who could ask anything.</p>
+    <div class="subhead fade">What Writing Taught Me</div>
+    <p class="fade">One aspect of the report I found genuinely difficult was knowing how much uncertainty to express. I classified Sample C as a disturbed urban nitrogen system with low confidence and said so explicitly, because the evidence was genuinely ambiguous.</p>
+    <p class="fade">I was uncertain whether acknowledging that uncertainty would be seen as weakness. The marking rubric rewarded it. That reinforced something I will carry forward: scientific writing is not about projecting certainty. It is about accurately representing what the evidence does and does not support.</p>
+    <div class="artefact fade">
+      <div class="artefact-img" onclick="uploadImg(this)">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span class="artefact-placeholder-text">Click to upload — Project 1 Marking Rubric</span>
+      </div>
+      <div class="artefact-caption">
+        <div class="artefact-label">Artefact 01</div>
+        <p>CHEM324 Project 1 marking rubric showing assessment criteria for Results, Interpretation, Integration, Literature, and Writing. Using this rubric actively while drafting my report helped me understand the difference between describing data and analysing it. The Interpretation criterion pushed me to think beyond what the numbers were and focus on what they meant.</p>
+      </div>
+    </div>
+    <div class="subhead fade">What Presenting Taught Me</div>
+    <p class="fade">Four academic staff members came to our poster individually, asked questions, and expected us to respond without a script. Feedback noted that the graphs were well-presented and that the MS/MS labelling and overlaid IR spectra were particularly effective.</p>
+    <p class="fade">I was also told to step back from the script and speak more conversationally. That feedback was accurate. I had prepared thoroughly, but preparation had tipped into over-rehearsal. The delivery was technically correct but not naturally confident.</p>
+    <div class="pull-quote fade"><p>"One academic asked whether I genuinely believed peptide complexation was worth pursuing given our results. I had to think on my feet. The honest answer was better than anything I had scripted."</p></div>
+    <p class="fade">The honest answer was that results under disc diffusion conditions were limited, but the question of whether peptide coordination could improve copper bioavailability or selectivity remained scientifically interesting. Giving that answer, unrehearsed, was more valuable than any rehearsed version of it would have been.</p>
+    <div class="artefact fade">
+      <div class="artefact-img" onclick="uploadImg(this)">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span class="artefact-placeholder-text">Click to upload — Section of Project 2 ePoster</span>
+      </div>
+      <div class="artefact-caption">
+        <div class="artefact-label">Artefact 02</div>
+        <p>Introduction and discussion panels from the CHEM324 Project 2 ePoster, presented to academic staff at UOW, Semester 1 2026. The discussion panel required me to communicate what the results did and did not show, including limitations of the disc diffusion assay and solubility constraints, in a format accessible to an academic audience.</p>
+      </div>
+    </div>
+    <div class="takeaway fade">
+      <div class="takeaway-row"><span class="takeaway-label">Key development</span><p class="takeaway-text">Moved from communicating what I did to communicating what it means, and from scripted delivery to confident flexible engagement with questions.</p></div>
+      <div class="takeaway-row"><span class="takeaway-label">Next step</span><p class="takeaway-text">In future presentations, prepare by understanding rather than memorising. Know the material well enough that questions feel like a conversation rather than a test.</p></div>
+    </div>
+    <div class="refs fade">
+      <div class="refs-label">References</div>
+      <p>Stumm, W. and Morgan, J.J. (1996) <em>Aquatic Chemistry</em>. 3rd edn. New York: John Wiley and Sons.</p>
+    </div>
+  </div>
+</section>
+
+<section id="collaboration" class="theme-section">
+  <div class="theme-inner">
+    <div class="theme-eyebrow fade">Theme 05 · Research Skills</div>
+    <h2 class="theme-title fade">Research as a Team:<br><em>Lessons from the Cu(II) Complex Project</em></h2>
+    <div class="subhead fade">A Different Kind of Group Work</div>
+    <p class="hook fade">Group work in a research context is different from group work in a taught course. The stakes feel different when nobody knows the answer in advance, including the demonstrators.</p>
+    <p class="fade">Project 2 asked a genuinely open question: can Cu(II)-cysteine and Cu(II)-peptide complexes demonstrate antibacterial activity, and does peptide coordination improve on copper salts alone?</p>
+    <p class="fade">Producing a credible response required coordinating synthesis, characterisation, and biological testing across a group, under time pressure, with results that did not always behave as expected.</p>
+    <div class="subhead fade">What Collaboration Actually Looked Like</div>
+    <p class="fade">When our Cu(II)-cysteine synthesis produced a dark purple product at greater than 100% yield, the group had to agree on how to interpret and represent that result honestly in the poster. That required everyone to justify their reasoning, not just divide up tasks.</p>
+    <p class="fade">The moments of disagreement within the group about how confidently to state a conclusion were actually productive. They forced more careful thinking about what the evidence actually supported.</p>
+    <p class="fade">The poster discussion section, which honestly assessed the limitations of the disc diffusion assay and the role of solubility in limiting antibacterial activity, was stronger because of that process.</p>
+    <div class="pull-quote fade"><p>"The hardest part of the collaboration was not the chemistry. It was agreeing on how confidently to state something when the evidence was incomplete."</p></div>
+    <div class="subhead fade">My Contribution</div>
+    <p class="fade">My contribution focused on characterisation analysis and written communication. Interpreting the FTIR overlay, cross-referencing the MS/MS fragment ions, and drafting the discussion section were the parts of the project where I felt most confident and most engaged.</p>
+    <p class="fade">I also found that explaining my interpretation to group members, and having them push back on it, made my own understanding more precise.</p>
+    <div class="artefact fade">
+      <div class="artefact-img" onclick="uploadImg(this)">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <span class="artefact-placeholder-text">Click to upload — Full Project 2 ePoster</span>
+      </div>
+      <div class="artefact-caption">
+        <div class="artefact-label">Artefact 01</div>
+        <p>CHEM324 Project 2 ePoster: "Old Metal, New Tricks: Can Copper Peptides Fight Bacteria?", co-produced as a group output following synthesis, characterisation, and antibacterial evaluation of Cu(II)-cysteine and Cu(II)-peptide complexes. My specific contribution to the characterisation analysis and discussion sections is reflected in the FTIR comparison, MS/MS interpretation, and the honest assessment of experimental limitations in the discussion panel.</p>
+      </div>
+    </div>
+    <div class="artefact fade">
+      <div class="artefact-img" onclick="uploadImg(this)">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span class="artefact-placeholder-text">Click to upload — Written Peer Feedback</span>
+      </div>
+      <div class="artefact-caption">
+        <div class="artefact-label">Artefact 02</div>
+        <p>Written peer feedback from a group member documenting my contribution to the characterisation and communication components of the project. To be collected and added prior to final submission.</p>
+      </div>
+    </div>
+    <div class="subhead fade">What I Will Take Forward</div>
+    <p class="fade">Pharmaceutical research, clinical teams, and Honours supervision all involve sustained collaboration on problems without clean answers.</p>
+    <p class="fade">CHEM324 gave me an early experience of what that actually feels like, including the frustration when things do not work, the iteration required to find an explanation, and the satisfaction when a coherent picture finally emerges from separate lines of evidence.</p>
+    <div class="takeaway fade">
+      <div class="takeaway-row"><span class="takeaway-label">Key development</span><p class="takeaway-text">Moved from thinking of group work as task division to understanding it as collective reasoning, where disagreement and justification are part of the process.</p></div>
+      <div class="takeaway-row"><span class="takeaway-label">Next step</span><p class="takeaway-text">Approach Honours as a collaborative relationship with a supervisor, not a solo task with occasional check-ins.</p></div>
+    </div>
+    <div class="refs fade">
+      <div class="refs-label">References</div>
+      <p>Grass, G., Rensing, C. and Solioz, M. (2010) 'Metallic copper as an antimicrobial surface', <em>Applied and Environmental Microbiology</em>, 77(5), pp. 1541-1547.</p>
+      <p>Salah, I., Parkin, I.P. and Allan, E. (2021) 'Copper as an antimicrobial agent: recent advances', <em>RSC Advances</em>, 11(30), pp. 18179-18186.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Natalie Srbinoski · Bachelor of Medicinal Chemistry (Honours) · <span class="accent">University of Wollongong</span> · CHEM324 · 2026</span>
+  <span style="color:rgba(255,255,255,0.2); font-size:0.65rem; letter-spacing:0.1em;">HONEST REFLECTION · EVIDENCE-BASED</span>
+</footer>
+
+<script>
+const navLinks = document.querySelectorAll('.nav-links a');
+const sections = document.querySelectorAll('section');
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(a => a.classList.remove('active'));
+      const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(s => sectionObserver.observe(s));
+const fadeEls = document.querySelectorAll('.fade');
+const fadeObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('in'); fadeObserver.unobserve(entry.target); }
+  });
+}, { threshold: 0.08 });
+fadeEls.forEach(el => fadeObserver.observe(el));
+function uploadImg(placeholder) {
+  const input = document.createElement('input');
+  input.type = 'file'; input.accept = 'image/*';
+  input.onchange = (e) => {
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      placeholder.innerHTML = `<img src="${ev.target.result}" alt="Artefact">`;
+      placeholder.style.cssText = 'background:#fff;padding:1rem;min-height:auto;cursor:default;';
+      placeholder.onclick = null;
+    };
+    reader.readAsDataURL(file);
+  };
+  input.click();
+}
+</script>
+</body>
+</html>
